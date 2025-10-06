@@ -1,1 +1,49 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles */
+@use '@angular/material' as mat;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+// Include the Material core styles (required once per app)
+@include mat.core();
+
+
+$cyan-theme: mat.define-theme((
+  color: (
+    theme-type: light, // light or dark theme brooooo
+    primary: mat.$cyan-palette,
+// optional accent
+  ),
+));
+
+
+$cyan-dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$cyan-palette,
+  ),
+));
+
+html {
+  @include mat.all-component-themes($cyan-theme);
+
+  @media (prefers-color-scheme: dark) {
+    @include mat.all-component-colors($cyan-dark-theme);
+  }
+}
+
+// Apply the theme globally
+html {
+  @include mat.all-component-themes($cyan-theme);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", sans-serif !important;
+}
