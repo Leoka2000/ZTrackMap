@@ -1,6 +1,31 @@
 <header
-  class="bg-green-700 border-b-emerald-400 text-white px-4 py-3 shadow-md sticky top-0 z-50 flex items-center justify-between"
+  class="bg-green-700 border-b-emerald-400 text-white lg:px-8 px-4 py-3 sticky top-5 z-50 m-4 flex items-center justify-between rounded-2xl"
 >
+
+<!-- Primary elevated button -->
+<button mat-raised-button color="primary">
+  Primary
+</button>
+
+<!-- Neutral flat button -->
+<button mat-flat-button color="neutral">
+  Neutral
+</button>
+
+<!-- Outlined button using primary -->
+<button mat-stroked-button color="primary">
+  Stroked Primary
+</button>
+
+<!-- Icon button with primary color -->
+<button mat-icon-button color="primary">
+  <mat-icon>thumb_up</mat-icon>
+</button>
+
+<!-- Hover example using lighter shade from the palette -->
+<button mat-raised-button style="background-color: #66b3ff; color: #ffffff;">
+  Hover Shade
+</button>
   <!-- Brand -->
   <div class="flex items-center space-x-2">
     <img
@@ -11,22 +36,23 @@
   </div>
 
   <!-- Desktop Links -->
-  <nav class="hidden md:flex items-center space-x-2">
-    <a mat-raised-button *ngFor="let item of menuItems" routerLink="/">
-      {{ item }}
-      <mat-icon>home</mat-icon>
-    </a>
-    <button
-      mat-mini-fab
-      disabled
-      aria-label="Example icon button with a home icon"
-    ></button>
+  <nav class="hidden md:flex items-center space-x-3">
+    <button 
+    
+  mat-stroked-button color="secondary"
+      *ngFor="let item of menuItems"
+  
+      class="flex  items-center gap-2"
+    >
+      <mat-icon>{{ item.icon }}</mat-icon>
+      {{ item.label }}
+  </button>
   </nav>
 
   <!-- Desktop Buttons -->
   <div class="hidden md:flex items-center space-x-3">
     <button mat-button>Login</button>
-    <button mat-raised-button color="primary">
+    <button mat-raised-button color="secondary">
       Get Started
       <mat-icon class="ml-1 text-sm">arrow_forward</mat-icon>
     </button>
@@ -66,3 +92,26 @@
     <mat-icon class="text-sm">arrow_forward</mat-icon>
   </button>
 </div>
+
+
+
+<!-- 
+<button mat-raised-button color="primary">
+  Primary Button
+</button>
+
+<button mat-raised-button color="tertiary">
+  Tertiary Button
+</button>
+
+<button mat-stroked-button color="secondary">
+  Secondary Stroked
+</button>
+
+<button mat-flat-button color="neutral">
+  Neutral Flat
+</button>
+
+<button mat-icon-button color="error">
+  <mat-icon>delete</mat-icon>
+</button> -->
